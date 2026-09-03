@@ -14,9 +14,11 @@
 
 ## About this record
 
-Not a usage guide — that is the next phase, and it will be an Arandu
-application. This is the record: thirty-two numbered documents and the fifty-two
-architecture decision records behind them.
+Not a usage guide. The guide is published at
+[arandu.io/docs](https://arandu.io/docs) by
+[arandu-io/arandu.io](https://github.com/arandu-io/arandu.io), which is itself
+an Arandu application. This is the record: thirty-two numbered documents and the
+fifty-two architecture decision records behind them.
 
 An ADR captures the *why*, which is the part that cannot be reconstructed from
 the code afterwards. Length follows the argument rather than a template:
@@ -40,16 +42,20 @@ The CLI documents itself. `aru help` lists every command, and each one explains
 what it writes and what to do with it. `aru doctor` explains what it found and
 what breaks, not which rule was violated.
 
-A guide and a website do not exist yet, and that is a decision rather than a
-gap: a guide written against an API that still moves is work done twice, and the
-second time is worse — there is wrong documentation published. The site is the
-next phase, and it will be an Arandu application.
+The guide and the site are one thing, and they exist:
+[arandu-io/arandu.io](https://github.com/arandu-io/arandu.io) serves the
+documentation at [arandu.io/docs](https://arandu.io/docs) and the component
+catalogue at [arandu.io/components](https://arandu.io/components), as an Arandu
+application rather than a static generator. This repository does not repeat what
+is published there. What is written here is the argument behind a decision — the
+part the guide does not carry and nothing else records.
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Before opening a pull request, the check
-at the top of that file has to pass. CI runs it, and one check the script does
-not make on its own: that `_archive/` was not edited.
+at the top of that file has to pass. CI runs it and two more: that `_archive/`
+still holds what its manifest records, and that every command this documentation
+names is one the CLI source still declares.
 
 ## Security Vulnerabilities
 

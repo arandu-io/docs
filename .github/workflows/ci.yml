@@ -1,8 +1,8 @@
 name: ci
 
-# The repository is documentation plus the standard-library Go checker that
-# verifies it. CI tests that checker, resolves the links, and keeps the archive
-# frozen.
+# The repository is documentation plus the standard-library Go checkers that
+# verify it. CI tests those checkers, resolves the links, resolves the commands
+# the documentation names against the CLI source, and keeps the archive frozen.
 
 on:
   push:
@@ -30,7 +30,10 @@ jobs:
 
       - name: gofmt
         run: |
-          unformatted=$(find . -name '*.go' -exec gofmt -l {} +)
+          # Dot directories are pruned: the claims check below puts a second
+          # repository's source in the workspace, and how that repository
+          # formats its code is its own gate, not this one.
+          unformatted=$(find . -path './.*' -prune -o -name '*.go' -exec gofmt -l {} +)
           if [ -n "$unformatted" ]; then
             echo "not gofmt'd:"
             echo "$unformatted"
@@ -48,6 +51,23 @@ jobs:
 
       - name: links resolve
         run: GOWORK=off go run ./cmd/check-links
+
+      # The source that answers for every command this documentation names.
+      # main rather than a release tag: the check exists to notice the day the
+      # code stops matching, not the day someone tags it. The dot in the path
+      # keeps it out of ./... and out of the format gate above.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: arandu-io/aru
+          ref: main
+          path: .aru-source
+
+      # A link that stops resolving is visible and a claim that stops being
+      # true is not, so this one runs in the same job as the links: both are
+      # required by name before a release, and a claim gate that a release does
+      # not wait for is a claim gate that ships stale.
+      - name: documented commands resolve
+        run: GOWORK=off go run ./cmd/check-claims --aru .aru-source
 
       - name: govulncheck
         run: |
