@@ -57,13 +57,17 @@ jobs:
   frozen:
     runs-on: ubuntu-latest
     steps:
+      # No fetch-depth, and that is the point. This step used to diff against
+      # the commit the push or the pull request started from, and it passed
+      # whenever that commit was empty or absent -- which a shallow checkout,
+      # a new branch or an unusual event all arrange. It now compares what this
+      # checkout records with a manifest committed beside the checker, and a
+      # manifest is never absent.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          # The comparison needs the commit the push or the pull request
-          # started from. A shallow checkout does not have it, and the step
-          # would then find no change and pass -- which is the failure mode
-          # this job exists to avoid.
-          fetch-depth: 0
+          go-version: stable
 
       # _archive/ holds the numbered documents, the old ADRs and the package
       # notes as they stood when they were archived. They are frozen: a
@@ -71,29 +75,8 @@ jobs:
       # that was already taken, and the note that supersedes it lives in the
       # vault instead.
       #
-      # Deleting one is allowed and removing the whole directory is planned, so
-      # this looks for a file that was edited or renamed, not for one that went
-      # away.
-      - name: _archive/ was not edited
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-
-          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
-            echo "no base commit to compare against; nothing to check."
-            exit 0
-          fi
-
-          edited="$(git diff --name-only --diff-filter=MR "$BASE" "$HEAD" -- _archive/)"
-          if [ -n "$edited" ]; then
-            echo "::error::these archived files were edited:"
-            echo "$edited"
-            echo
-            echo "_archive/ is the record as it stood when it was archived."
-            echo "Correct the note that supersedes the document instead, and"
-            echo "leave the archived copy saying what it said."
-            exit 1
-          fi
-          echo "_archive/ untouched."
+      # Deleting one is allowed and removing the whole directory is planned.
+      # Both are now stated rather than assumed: the deletion and the manifest
+      # that records it travel in the same commit.
+      - name: _archive/ holds what the manifest records
+        run: GOWORK=off go run ./cmd/archive-freeze
