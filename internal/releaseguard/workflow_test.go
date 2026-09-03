@@ -2,17 +2,21 @@ package releaseguard_test
 
 import (
 	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
 )
 
-// The workflow this repository actually runs. The guard above decides whether a
-// tag may be published; these fix the four properties of the workflow that no
+// The workflows this repository actually runs. The guard above decides whether
+// a tag may be published; these fix the four properties of the workflow that no
 // guard can decide from inside a job -- that only one release run exists at a
 // time, that every action is the exact code that was reviewed, that the guard
 // runs at all, and that the irreversible step is last.
-const releaseWorkflow = "../../.github/workflows/release.yml"
+const (
+	workflowDirectory = "../../.github/workflows"
+	releaseWorkflow   = workflowDirectory + "/release.yml"
+)
 
 func TestReleaseWorkflowSerialisesRuns(t *testing.T) {
 	workflow := readWorkflow(t)
@@ -26,20 +30,34 @@ func TestReleaseWorkflowSerialisesRuns(t *testing.T) {
 	}
 }
 
-func TestReleaseWorkflowPinsEveryActionByCommitSHA(t *testing.T) {
-	workflow := readWorkflow(t)
-
+// Every workflow, not only the release one: a tag is a pointer its owner can
+// repoint, and both workflows of this repository run with a token.
+func TestEveryWorkflowPinsEveryActionByCommitSHA(t *testing.T) {
 	uses := regexp.MustCompile(`(?m)^\s*(?:-\s*)?uses:\s*(\S+)`)
 	pinned := regexp.MustCompile(`^[^@]+@[0-9a-f]{40}$`)
+
+	entries, err := os.ReadDir(workflowDirectory)
+	if err != nil {
+		t.Fatal(err)
+	}
 	found := 0
-	for _, match := range uses.FindAllStringSubmatch(workflow, -1) {
-		found++
-		if !pinned.MatchString(match[1]) {
-			t.Errorf("action %q is not pinned by commit SHA", match[1])
+	for _, item := range entries {
+		if item.IsDir() || !strings.HasSuffix(item.Name(), ".yml") {
+			continue
+		}
+		contents, err := os.ReadFile(filepath.Join(workflowDirectory, item.Name()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, match := range uses.FindAllStringSubmatch(string(contents), -1) {
+			found++
+			if !pinned.MatchString(match[1]) {
+				t.Errorf("%s: action %q is not pinned by commit SHA", item.Name(), match[1])
+			}
 		}
 	}
 	if found == 0 {
-		t.Error("release.yml uses no action, so this test is watching nothing")
+		t.Error("no workflow uses an action, so this test is watching nothing")
 	}
 }
 

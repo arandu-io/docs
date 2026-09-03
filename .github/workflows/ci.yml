@@ -16,9 +16,12 @@ jobs:
   links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # Actions are pinned by commit rather than by tag, here and in the release
+      # workflow: a tag is a moving pointer its owner can repoint, and what runs
+      # then is not what was reviewed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           # go.mod declares the minimum language version. CI uses the current
           # stable patch release so vulnerability scanning does not fail on a
@@ -54,7 +57,7 @@ jobs:
   frozen:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The comparison needs the commit the push or the pull request
           # started from. A shallow checkout does not have it, and the step
