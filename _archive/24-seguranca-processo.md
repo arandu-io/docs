@@ -105,7 +105,7 @@ política que passa a valer no dia em que a registry existir.
 - `govulncheck` na CI dos doze repositórios que têm código Go, reprovando a
   execução — e só ela: nada bloqueia merge hoje, ver abaixo
 - `go.sum` verificado; nenhum `replace` apontando para fora em release
-- Assets vendorizados (HTMX, Alpine) em `framework/view/assets/`; o binário do
+- Assets vendorizados (a biblioteca antiga, Alpine) em `framework/view/assets/`; o binário do
   Tailwind é **pinado por versão** em `aru/internal/toolchain`, e o download é
   conferido contra o `sha256sums.txt` da mesma release
 

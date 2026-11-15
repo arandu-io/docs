@@ -66,7 +66,7 @@ Decisões que vêm junto:
   carrega, num arquivo que as pessoas editam, que não faz nada em produção e
   parece removível. O middleware monta com a rota, sob o mesmo `IsDev`, e um
   projeto que nunca ouviu falar disso ganha o comportamento.
-- **Só injeta em documento com `</body>`.** Fragmento HTMX não tem, então uma
+- **Só injeta em documento com `</body>`.** Fragmento da biblioteca antiga não tem, então uma
   troca nunca recebe um segundo `EventSource` — que acumularia uma conexão por
   interação até o limite de seis por origem travar a página.
 - **O script é arquivo, não inline.** A CSP é `script-src 'self'` (REGRA 13), e

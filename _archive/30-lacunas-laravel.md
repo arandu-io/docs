@@ -180,7 +180,7 @@ a primeira coisa que um dev Laravel procura.
 ### 5.1 Hot reload de verdade
 
 `aru dev` reconstrói. Não há injeção de fragmento nem preservação de estado; um
-`hx-boost` recarrega a página inteira. O Laravel também não tem, mas o Vite tem,
+`ypy-boost` recarrega a página inteira. O Laravel também não tem, mas o Vite tem,
 e é a comparação que um dev faz.
 
 ### 5.2 Realce de sintaxe do kyse

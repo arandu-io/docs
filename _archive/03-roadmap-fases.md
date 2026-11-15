@@ -49,7 +49,7 @@ não o erro que prova a tese. Dentro de `testdata/` o go tool ignora o diretóri
 build do módulo e ainda assim compila quando recebe o caminho explícito, o que
 permite exigir a mensagem certa.
 
-O que **não** entra na fase 1: view (`kyse`, HTMX), geração de código, IA, deploy.
+O que **não** entra na fase 1: view (`kyse`, a biblioteca antiga), geração de código, IA, deploy.
 
 ---
 
@@ -77,7 +77,7 @@ Entregas — **todas feitas**:
   que impede a lista de apodrecer de novo não é o número escrito aqui, é
   `TestEveryRuleFiresOnAFixture`: regra que não dispara em fixture nenhum
   reprova, porque é indistinguível de regra apagada
-- camada de view com HTMX e o `hx-headers` do CSRF no layout base (a armadilha
+- camada de view com a biblioteca antiga e o `ypy-headers` do CSRF no layout base (a armadilha
   nº 1 desse stack). Entregue como repositório `porang`, sobre templ. O `porang`
   foi dissolvido depois: as views e componentes foram para
   `arandu/resources/views/`, e o runtime de render e os assets embutidos para
@@ -180,7 +180,7 @@ Na mesma virada, e pelo mesmo motivo — são um trabalho só:
   `modules/<nome>/` vertical caiu.
 
   O `resources/js/` do Laravel **não** tem correspondente, e esta linha o
-  listava. Nem o esqueleto nem o `aru new` criam esse diretório: HTMX e Alpine
+  listava. Nem o esqueleto nem o `aru new` criam esse diretório: a biblioteca antiga e Alpine
   entram por `go:embed` — estão em `framework/view/assets/` — e sem bundler não
   há o que morar ali (REGRA 13). Um projeto recém-criado não tem nenhum arquivo
   `.js` nem `package.json`

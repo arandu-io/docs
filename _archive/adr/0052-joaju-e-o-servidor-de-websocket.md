@@ -10,7 +10,7 @@ driver que `docs/11-adapters.md` tinha feito.
 
 ## Contexto
 
-`docs/06-escopo.md:150` punha o WebSocket em "com gatilho — quando o SSE do HTMX
+`docs/06-escopo.md:150` punha o WebSocket em "com gatilho — quando o SSE da biblioteca antiga
 não bastar". O gatilho foi puxado pelo proprietário: o recurso vai ser lançado.
 
 O alvo é o `laravel/reverb`, e o que ele é, verificado na documentação em
@@ -68,16 +68,16 @@ O protocolo Pusher só serve se algo o falar do lado do navegador. No Laravel is
 é `laravel-echo` mais `pusher-js`, e `docs/31:398` os lista entre os recusados.
 
 **A recusa de lá é sobre npm no grafo do projeto, não sobre JavaScript no
-navegador**, e essa diferença é o que resolve. A REGRA 13 é literal: *"HTMX,
+navegador**, e essa diferença é o que resolve. A REGRA 13 é literal: *"A biblioteca antiga,
 Alpine e CSS entram por `go:embed`. Sem CDN — a CSP é `script-src 'self'`."*
 
-Então o cliente entra do mesmo jeito que o HTMX já entra: **vendorizado, servido
+Então o cliente entra do mesmo jeito que a biblioteca antiga já entra: **vendorizado, servido
 pelo próprio binário, com a licença junto**. Não há `package.json`, não há
 `node_modules`, não há CDN, e `git clone && aru dev` continua sendo tudo.
 
 O que **não** entra é o `laravel-echo`: ele é a camada que resolve canal contra o
 container do Laravel, e não há container (ADR 0001). O que a aplicação escreve é
-um atributo HTMX ou uma função do cliente vendorizado.
+um atributo da biblioteca antiga ou uma função do cliente vendorizado.
 
 `sabiá` era o nome reservado para o cliente e **fica livre** — não há pacote
 nosso a nomear se o cliente é vendorizado.

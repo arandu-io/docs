@@ -59,8 +59,8 @@ de novo, contra a linha. Duas leituras do mesmo fato, uma decisão só.
   pública por desenho. `/dashboard` protegido vem do starter kit, que em termos do
   Laravel é o `laravel/ui` e não o `laravel/laravel`. Inventar rota em esqueleto
   publicado é REGRA 3.
-- `RequireRole` responde 403, e o HTMX não troca resposta não-2xx — quem cair nela
-  numa requisição HTMX não vê nada. O `CSRFProtect` tem a mesma forma e o mesmo
+- `RequireRole` responde 403, e a biblioteca antiga não troca resposta não-2xx — quem cair nela
+  numa requisição da biblioteca antiga não vê nada. O `CSRFProtect` tem a mesma forma e o mesmo
   problema. Ficou como está de propósito: mudar um dos dois cria a inconsistência
   em vez de remover. Se mudar, mudam os dois na mesma vez.
 - As telas de recuperação de senha continuam alcançáveis por quem já entrou. O

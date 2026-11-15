@@ -20,7 +20,7 @@ WebSocket de **Broadcasting** como desenho.
 | Illuminate | Arandu | Onde |
 |---|---|---|
 | **Auth** | `security/` — Grant, Policy, Subject | core |
-| **Broadcasting** | SSE no core e WebSocket no `ws`. **Nenhum dos dois existe.** O `ws` está decidido e **sem gatilho** — ADR 0016, "com demanda"; o gatilho que os docs 05 e 06 registram é do `joaju`, e é "quando o SSE do HTMX não bastar" | core + adapter |
+| **Broadcasting** | SSE no core e WebSocket no `ws`. **Nenhum dos dois existe.** O `ws` está decidido e **sem gatilho** — ADR 0016, "com demanda"; o gatilho que os docs 05 e 06 registram é do `joaju`, e é "quando o SSE da biblioteca antiga não bastar" | core + adapter |
 | **Bus** | não há bus separado: job é job; o pacote é o `queue` | adapter |
 | **Cache** | `kv` | adapter |
 | **Collections** | `slices`, `maps`, genéricos | stdlib |
@@ -56,7 +56,7 @@ WebSocket de **Broadcasting** como desenho.
 | **Testing** | `testing` + `httptest` | stdlib |
 | **Translation** | i18n mínimo com `x/text` | deferido — gatilho: primeiro cliente fora do par pt-BR/en. As mensagens do framework nascem em inglês |
 | **Validation** | `validation/` — `Validate() Errors` | core |
-| **View** | `view/` — motor `kyse`, assets embutidos, HTMX. As views ficam no projeto, em `resources/views/` | core |
+| **View** | `view/` — motor `kyse`, assets embutidos, a biblioteca antiga. As views ficam no projeto, em `resources/views/` | core |
 
 *Corrigido em 07/08/2026:* a linha do **Console** dizia "`aru` + bubbletea". A
 `aru` não usa bubbletea nem survey: o `aru/go.mod` tem **um** require,
@@ -70,11 +70,11 @@ WebSocket no `ws`" sem dizer que nenhum dos dois foi escrito, e sem gatilho.
 Não há SSE: `text/event-stream` não aparece em nenhum `.go` do `framework`, e o
 repositório `ws` não existe (ADR 0016 deixou `mail` e `ws` "com demanda"). O
 detalhe que fecha a porta pelo lado do navegador: `framework/view/assets/`
-embute exatamente três arquivos — `htmx.min.js`, `alpine.min.js` e `app.css` —
-e a extensão SSE do HTMX não está entre eles. Como a CSP é `script-src 'self'`,
+embute exatamente três arquivos — o script da biblioteca antiga, `alpine.min.js` e `app.css` —
+e a extensão de SSE da biblioteca antiga não está entre eles. Como a CSP é `script-src 'self'`,
 não há como puxá-la de CDN. O documento passa a registrar a ausência em vez
 de contar com o mecanismo — sem inventar gatilho, porque o registro já tem os
-seus: o `ws` está "com demanda" (ADR 0016) e o `joaju` espera o SSE do HTMX
+seus: o `ws` está "com demanda" (ADR 0016) e o `joaju` espera o SSE da biblioteca antiga
 não bastar (docs 05 e 06).
 
 ## O placar

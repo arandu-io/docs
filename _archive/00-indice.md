@@ -77,11 +77,11 @@ Escopo vem antes de nomes de propósito: só se nomeia o que vai existir.
   gatilho" (5) —, e nenhum gatilho disparou. O placar em `packages/00-indice.md` ainda conta um
 - Documentação de uso é **fase própria, depois da Fase 3**. Comentário de doc em
   Go e ADR continuam obrigatórios durante o desenvolvimento
-- View: `kyse` + HTMX + Alpine + Tailwind v4, com o binário standalone. O
+- View: `kyse` + a biblioteca antiga + Alpine + Tailwind v4, com o binário standalone. O
   scaffolding de auth espelha o do `laravel/ui`. Assets por `go:embed`, sem CDN
   e sem npm. Ver `14-view-e-assets.md` e ADR 0022
 - `arandu-io/website` é uma **aplicação Arandu** — dogfood, e primeiro cliente real
-- **Uma forma só de fazer cada coisa.** Um frontend (kyse + HTMX), um runtime,
+- **Uma forma só de fazer cada coisa.** Um frontend (kyse + a biblioteca antiga), um runtime,
   um caminho de autorização, um caminho de dados, zero Node no core
 - Modelo mental para o usuário: **Laravel + Inertia, sem o build de JavaScript**
 
@@ -107,7 +107,7 @@ que está abaixo, o documento está velho.
    `resources/views/home.go` é o que o `aru view:build` gera, e
    `@go`/`@endgo` é o `@php` com Go de verdade dentro (doc 14, ADR 0020)
 3. **O scaffolding de auth espelha o do `laravel/ui`**: as mesmas nove views,
-   nos mesmos caminhos. A stack não muda — HTMX, Alpine e Tailwind v4 (ADR 0022)
+   nos mesmos caminhos. A stack não muda — a biblioteca antiga, Alpine e Tailwind v4 (ADR 0022)
 4. **O `porang` foi dissolvido.** No Laravel a view mora no esqueleto: as views
    foram para `arandu/resources/views/`, o runtime para `framework/view/`.
    De onze repositórios para dez (ADR 0021)

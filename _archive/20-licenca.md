@@ -64,7 +64,7 @@ não precisa ser relicenciável. Por isso: DCO.
 1. `LICENSE.md` (MIT) na raiz de todo repositório `arandu-io` — **feito**
 2. `CONTRIBUTING.md` exigindo `git commit -s` — **feito**
 3. Cabeçalho de licença **não** em cada arquivo — o Go não usa essa prática
-4. `THIRD_PARTY.md` no `framework`, com a atribuição de HTMX, Alpine e Tailwind
+4. `THIRD_PARTY.md` no `framework`, com a atribuição da biblioteca antiga, Alpine e Tailwind
    embutidos em `framework/view/assets/` — **feito**. E não fica a cargo da
    memória: `TestEveryEmbeddedAssetIsCredited` e
    `TestTheCreditedVersionsAreTheEmbeddedOnes`, em

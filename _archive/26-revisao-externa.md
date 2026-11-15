@@ -19,7 +19,7 @@ gojang (16). Continua valendo como contra-argumento à arquitetura obrigatória
 (doc 06), não como concorrente.
 
 Aporte novo e válido do Grok: **GoShip** (`leomorpho/goship`), evolução do
-Pagoda, com Go + HTMX + Templ + Ent + Echo + Tailwind + Stripe + Kamal. Não
+Pagoda, com Go + a biblioteca antiga + Templ + Ent + Echo + Tailwind + Stripe + Kamal. Não
 consegui verificar tração (limite da API); checar antes de citar em qualquer
 lugar público.
 
@@ -195,7 +195,7 @@ esse desenho segue de pé, **sem uma linha escrita**.
 *Corrigido em 07/08/2026:* esta seção dizia "o tiering existe dentro do Go". Não
 existe. Não há pacote `ws` no projeto, e `coder/websocket` e `gobwas/ws` não
 aparecem em nenhum `.go` nem em nenhum `go.mod` — nem sequer como dependência.
-WebSocket é trabalho com gatilho escrito (doc 06: "quando SSE do HTMX não
+WebSocket é trabalho com gatilho escrito (doc 06: "quando SSE da biblioteca antiga não
 bastar"), e o `aru make:event` não emite `broadcastOn` exatamente por isso.
 
 A única coisa que existe hoje com a palavra WebSocket é uma regra do `doctor`

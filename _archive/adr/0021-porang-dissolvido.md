@@ -45,7 +45,7 @@ Duas restrições viajam junto com o código:
    parte não é preferência de estilo, é um bug conhecido. O `porang.Mount` era
    função exportada com **zero call sites** em todos os repositórios: o kernel
    não chamava, o `main.go` gerado não chamava, e a tela de login que o
-   `aru make:auth` escreve pedia três assets — folha de estilo, HTMX e Alpine —
+   `aru make:auth` escreve pedia três assets — folha de estilo, a biblioteca antiga e Alpine —
    e recebia 404 nos três. Foi corrigido no `porang v0.5.0` virando módulo.
    Função precisa ser lembrada; módulo aparece no `Register`, ao lado de eventos,
    jobs e agendador, que é onde alguém lendo o `main.go` já procura para saber do

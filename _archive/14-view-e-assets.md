@@ -267,21 +267,21 @@ Se manter o vendor de um componente ficar caro, a alternativa é escrever o CSS
 
 ## Assets: `go:embed`, sem CDN
 
-`htmx.min.js`, `alpine.min.js` e o `app.css` compilado entram no binário via
+o script da biblioteca antiga, `alpine.min.js` e o `app.css` compilado entram no binário via
 `go:embed` e são servidos por `framework/view` em `/_arandu/assets/<hash>/…` com
 cache imutável.
 
 Sem CDN, e não por preferência: o middleware `SecurityHeaders` define
-`script-src 'self'`. Servir HTMX pelo unpkg exigiria afrouxar a CSP — pagar
+`script-src 'self'`. Servir a biblioteca antiga pelo unpkg exigiria afrouxar a CSP — pagar
 segurança por conveniência. É uma diferença observável em relação ao Gojang, que
-carrega htmx por unpkg.
+carrega a biblioteca antiga por unpkg.
 
 Consequência que vale explicitar: **o deploy continua sendo um binário.** Sem
 passo de publicação de assets, sem CDN para invalidar, sem `storage:link`.
 
 ## Alpine: o limite, escrito
 
-A REGRA 9 diz *"Alpine só onde o HTMX não alcança"*. Sem um teste, isso é opinião,
+A REGRA 9 diz *"Alpine só onde a biblioteca antiga não alcança"*. Sem um teste, isso é opinião,
 e opinião não segura ninguém em revisão de PR.
 
 **Alpine é permitido quando o estado é, ao mesmo tempo:**
@@ -297,7 +297,7 @@ Proibido: qualquer coisa que vá ao servidor, qualquer coisa persistida, qualque
 coisa derivada de dado que o servidor já tem.
 
 O teste em uma frase: **se você está escrevendo regra de negócio em Alpine, o
-componente devia ser um fragmento HTMX.**
+componente devia ser um fragmento da biblioteca antiga.**
 
 Verificação no `aru doctor`, regra `alpine-reaches-the-server`: ela varre
 `x-data`, `x-init`, `x-effect`, `x-on:*` e `@*` — aspas simples ou duplas — e

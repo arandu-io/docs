@@ -46,9 +46,9 @@ no GitHub.
 
 ### O que é fork e o que não é
 
-Do [shadcn-htmx](https://github.com/productdevbook/shadcn-htmx) (MIT) vêm o
+De um porte em Go do shadcn (MIT) vêm o
 conjunto de componentes, a API de atributo (`data-variant`, `data-size`) e os
-padrões de HTMX — o toast que o endpoint devolve e o `hx-swap="beforeend"`
+padrões da biblioteca antiga — o toast que o endpoint devolve e o `ypy-swap="beforeend"`
 anexa, por exemplo.
 
 A marcação **não** vem. Lá um botão é uma string de 443 caracteres de utilitária

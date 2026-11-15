@@ -41,12 +41,12 @@ função.** O que muda é o que está dentro delas:
 | Estrutura de arquivos | nove views, os caminhos acima | **idêntica** |
 | Motor de template | Blade | `kyse` (ADR 0020) |
 | CSS | Bootstrap 5 | **Tailwind v4**, binário standalone |
-| Interatividade | jQuery + Bootstrap JS | **HTMX + Alpine** |
+| Interatividade | jQuery + Bootstrap JS | **a biblioteca antiga + Alpine** |
 | Pipeline de assets | Vite + npm | `aru view:build`, zero Node (REGRA 13) |
 
 O `laravel/ui` é a referência de **forma**, não de dependência. Ele é o
 scaffolding mais próximo do nosso caso porque é server-rendered e sem build de
-JavaScript no cliente — o mesmo desenho que HTMX e Alpine entregam. O Livewire é
+JavaScript no cliente — o mesmo desenho que a biblioteca antiga e Alpine entregam. O Livewire é
 a outra referência válida pelo mesmo motivo: componente renderizado no servidor,
 reatividade sem SPA.
 

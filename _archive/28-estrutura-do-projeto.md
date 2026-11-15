@@ -206,7 +206,7 @@ que o Laravel só recomendava.*
 | `public/` | **quase não existe** | asset entra por `go:embed` (doc 14). Sem `storage:link`, sem asset servido de disco. O que sobra é `favicon.ico` e `robots.txt` — endereços que o cliente escolhe, e por isso não podem ter hash no caminho — embutidos por `public/public.go`, com uma rota por nome |
 | `resources/views/` | `resources/views/` | **igual** — layouts, componentes e páginas. É onde as views do dissolvido `porang` foram parar; o runtime de render ficou em `framework/view/` |
 | `resources/css/app.css` | `resources/css/app.css` | **igual** — a entrada do Tailwind; `aru view:build` compila para `assets/app.css`, embutido por `go:embed` |
-| `resources/js/app.js` | **não existe** | *corrigido em 07/08/2026.* Esta linha dizia "**igual** — JS à mão, sem npm e sem bundler". O `aru new` não gera `resources/js/`: o esqueleto tem `resources/css/` e `resources/views/`, e não há um `.js` no repositório. HTMX e Alpine vêm embutidos em `framework/view/assets/` |
+| `resources/js/app.js` | **não existe** | *corrigido em 07/08/2026.* Esta linha dizia "**igual** — JS à mão, sem npm e sem bundler". O `aru new` não gera `resources/js/`: o esqueleto tem `resources/css/` e `resources/views/`, e não há um `.js` no repositório. a biblioteca antiga e Alpine vêm embutidos em `framework/view/assets/` |
 | `public/build/` (saída do Vite) | **não existe** | o CSS compilado entra no binário por `go:embed`. Sem bundler, sem diretório de saída servido do disco |
 | `routes/web.php` | `routes/web.go` | **igual** |
 | `routes/api.php` | o mesmo `routes/web.go` | o handler decide JSON ou fragmento |
@@ -296,10 +296,10 @@ eram falsas.
 
 **O arquivo existiu, e foi apagado em 07/08/2026** — commit `650f9b3` do
 `arandu`, que registra: tinha 37 linhas anexando o `X-CSRF-Token` no
-`htmx:configRequest`, e nada o embutia, servia ou referenciava. Hoje
+`ypy:config:request`, e nada o embutia, servia ou referenciava. Hoje
 `arandu/resources/` tem `css/` e `views/`, e não há
 um `.js` no esqueleto. O `aru` não menciona `resources/js` em lugar nenhum, e
-o `framework/view` não teria como servi-lo: ele embute HTMX, Alpine e o CSS, e a
+o `framework/view` não teria como servi-lo: ele embute a biblioteca antiga, Alpine e o CSS, e a
 única troca que a aplicação pode fazer é `RegisterStylesheet` — não existe
 `RegisterScript`. Servir seria possível por outro caminho, o mesmo que o
 esqueleto já usa para o favicon e o `robots.txt` em `public/public.go`:

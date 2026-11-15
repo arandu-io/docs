@@ -9,7 +9,7 @@ O modelo mental correto não é o page reload inteiro nem a SPA. É **Inertia**.
 
 O Inertia existe para dar sensação de SPA mantendo roteamento e controller no
 servidor: sem camada de API, sem router no cliente, sem estado duplicado. É
-exatamente o que o HTMX faz — trocando props em JSON por fragmento de HTML.
+exatamente o que a biblioteca antiga faz — trocando props em JSON por fragmento de HTML.
 
 ```
 Laravel + Inertia            Arandu
@@ -22,7 +22,7 @@ Inertia::render(         →   ctx.View(
   ['clientes' => $c]           views.ClientesIndexData{Clientes: c},
 )                            )
 props (array)            →   struct tipada da página, nunca map
-partial reload           →   ctx.Fragment(status, nome, dados) + hx-get
+partial reload           →   ctx.Fragment(status, nome, dados) + ypy-get
 useForm().errors         →   validation.Errors no fragmento do form
 shared data              →   valores no context
 ```
@@ -40,7 +40,7 @@ esqueleto chama `ctx.View("home", views.HomeData{...})` e o `aru make:module`
 gera `ctx.View("purchase-orders.index", ...)`.
 
 A diferença que importa: **não existe build de JavaScript.** Sem Vite, sem npm,
-sem hidratação, sem estado no cliente. O HTMX é atributo em HTML — quem sabe HTML
+sem hidratação, sem estado no cliente. A biblioteca antiga é atributo em HTML — quem sabe HTML
 já sabe usar.
 
 ## Vocabulário que atravessa igual
@@ -94,7 +94,7 @@ O `checklist.sh` verifica a tabela contra `aru help`.
 | `make:command` | `make:command` | — |
 | `make:mail` | `make:mail` | existe desde que o `framework/mail` entrou no core. Escreve o mailable e as duas partes da mensagem. Esta linha dizia que não existia |
 | `composer require laravel/ui --dev` | — | `go run <módulo>@latest` roda um módulo publicado sem tocar no `go.mod` |
-| `ui bootstrap --auth` | `go run github.com/arandu-io/ui@latest auth` | as mesmas nove telas, HTMX + Alpine + Tailwind v4 no lugar do Bootstrap (ADR 0022). Sem preset: há uma pilha só |
+| `ui bootstrap --auth` | `go run github.com/arandu-io/ui@latest auth` | as mesmas nove telas, a biblioteca antiga + Alpine + Tailwind v4 no lugar do Bootstrap (ADR 0022). Sem preset: há uma pilha só |
 | `composer remove laravel/ui` | — | não há o que remover |
 | — | `make:module` | não tem equivalente: é o `make:model --all` com Policy, Service, Repository e as quatro telas de uma vez |
 | `route:list` | `route:list` | — |

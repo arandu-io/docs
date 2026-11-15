@@ -43,7 +43,7 @@ ponta é verificado pelo compilador.
 
 ---
 
-## 2. HTMX — o risco que herdamos inteiro
+## 2. A biblioteca antiga — o risco que herdamos inteiro
 
 Apostamos nele. Então importa mais saber onde ele falha do que onde ele brilha.
 
@@ -53,15 +53,15 @@ Apostamos nele. Então importa mais saber onde ele falha do que onde ele brilha.
 |---|---|
 | **Sobrefragmentação e "pop-in"** | A falha mais comum: a página faz quinze chamadas separadas e o usuário vê os pedaços aparecendo um a um. O site parece quebrado ou lento |
 | **Spaghetti de endpoints** | Vários endpoints atualizando pedaços diferentes do DOM de forma independente geram estado imprevisível e inconsistência visual |
-| **Estado no cliente é o erro nº 1** | "Se você está escrevendo JavaScript para controlar qual aba está ativa, quais filtros estão aplicados ou quais itens estão selecionados, você está brigando com a arquitetura do htmx" |
+| **Estado no cliente é o erro nº 1** | "Se você está escrevendo JavaScript para controlar qual aba está ativa, quais filtros estão aplicados ou quais itens estão selecionados, você está brigando com a arquitetura da biblioteca antiga" |
 | **Offline não funciona** | Depende de hipermídia vinda do servidor |
 | **Interatividade de alta frequência** | Ferramenta de desenho, jogo rápido, canvas: latência de rede inviabiliza |
-| **Colaboração em tempo real** | Times escolheram HTMX para dashboard colaborativo e passaram meses costurando WebSocket e estado no cliente que o React resolveria nativo |
+| **Colaboração em tempo real** | Times escolheram a biblioteca antiga para dashboard colaborativo e passaram meses costurando WebSocket e estado no cliente que o React resolveria nativo |
 | Latência é o teto | Toda interação é ida e volta ao servidor |
 
 ### O que joga a favor
 
-O htmx tem 14 KB minificado, 5,5 KB gzipado; com extensões, uns 20 KB na rede.
+A biblioteca antiga tem 14 KB minificado, 5,5 KB gzipado; com extensões, uns 20 KB na rede.
 O app React mediano em 2026 entrega cerca de 487 KB de JavaScript comprimido
 **antes** de qualquer código seu rodar, e o time-to-interactive num Android
 mediano em 4G estrangulado fica entre 4 e 7 segundos no p75.
@@ -76,7 +76,7 @@ Sem virtual DOM, sem hidratação, sem passo de reconciliação.
   `doctor`.
 - **O limite do Alpine que escrevemos no doc 14 está certo.** "Estado do
   cliente, efêmero e invisível ao servidor" é exatamente o que a comunidade
-  aponta como o erro nº 1 de quem usa HTMX mal. Validado por fonte externa.
+  aponta como o erro nº 1 de quem usa a biblioteca antiga mal. Validado por fonte externa.
 - **Precisamos de um "quando não usar o Arandu" escrito.** Offline, alta
   frequência e colaboração em tempo real não são nossos. Dizer isso primeiro é
   mais forte do que deixar o cliente descobrir depois — e alimenta a lacuna da
@@ -106,7 +106,7 @@ N+1, minificação e CDN. Ou seja: o framework devolve o problema para o dev.
 latência e de custo de serialização por request, e **isso é invisível em
 desenvolvimento local**.
 
-Nossa posição é melhor por construção — HTMX manda fragmento de HTML, não faz
+Nossa posição é melhor por construção — a biblioteca antiga manda fragmento de HTML, não faz
 round-trip de estado serializado e assinado como o Livewire, e não há boot por
 request. Mas o modo de morrer é o mesmo, e nosso `Collector` hoje conta query e
 não mede **orçamento de latência**. Isso é item novo.
@@ -235,7 +235,7 @@ Por frequência, somando todos os ecossistemas:
 | Duas formas de tudo / fadiga de decisão | REGRA 9, escrita antes desta pesquisa |
 | Memória e startup | Binário único, sem boot por request |
 | Fasthttp quebrando ecossistema | Recusado; ficamos em `net/http` |
-| Estado do cliente em HTMX | O limite do Alpine no doc 14 é exatamente o erro nº 1 apontado pela comunidade |
+| Estado do cliente na biblioteca antiga | O limite do Alpine no doc 14 é exatamente o erro nº 1 apontado pela comunidade |
 | Regra que ninguém verifica | `doctor` transforma regra em checagem de CI |
 | Marketing que promete demais | Tom sóbrio (doc 04) |
 
@@ -245,7 +245,7 @@ Por frequência, somando todos os ecossistemas:
 |---|---|
 | **Arquitetura híbrida** | A dor central do AdonisJS. Quando o requisito não couber no padrão, metade do código do cliente sai da convenção. Nosso antídoto é o bloco `// arandu:begin custom`, que hoje está enterrado no doc 19 como detalhe da Fase 4 |
 | **Boilerplate e cerimônia** | Policy por entidade, Grant em toda assinatura, wiring explícito, `arandu.mod.toml`. Sem gerador cobrindo tudo, viramos o Spring |
-| **Sobrefragmentação de HTMX** | Se o gerador emitir tela com muitos fragmentos, todo app do cliente nasce com "pop-in" |
+| **Sobrefragmentação da biblioteca antiga** | Se o gerador emitir tela com muitos fragmentos, todo app do cliente nasce com "pop-in" |
 | **Latência invisível em dev** | O modo de morrer do Livewire. O Collector conta query, não mede orçamento de latência |
 | **Ecossistema e comunidade pequenos** | Estrutural. Não tem solução de desenho, só de tempo |
 | **Lock-in** | Somos deliberadamente opinativos, e os três projetos vivos do nicho se posicionam contra isso |
@@ -265,7 +265,7 @@ errado é impossível", improvisar isso sob pressão é contradição performát
 **3. História de saída e não-objetivos.** "Como sair do Arandu" e "quando não
 usar o Arandu" não existem. O risco de abandono é máximo num projeto de uma
 pessoa — o Gorilla parou e 17% do ecossistema ficou pendurado. E os
-não-objetivos do HTMX (offline, alta frequência, colaboração em tempo real) são
+não-objetivos da biblioteca antiga (offline, alta frequência, colaboração em tempo real) são
 matéria-prima pronta para esse documento.
 
 ---
@@ -294,11 +294,11 @@ matéria-prima pronta para esse documento.
 - Edana, *Advantages and Drawbacks of AdonisJS* — jan/2026
 - adonisjs.com/we-hear-you (posicionamento oficial sobre coesão)
 - SaaSHub, fichas de prós e contras do AdonisJS e do Symfony
-- Vibe Forem, *HTMX in 2026: Why Hypermedia is Dominating the Modern Web*
-- DEV, *htmx in 2026: When You Don't Need React (And When You Absolutely Do)*
-- Medium/Hex Shift, *Why Most Developers Are Using HTMX Badly*
-- BirJob, *HTMX in Production 2026* (números de bundle)
-- Brent Haskins, *React vs HTMX in 2026*
+- Vibe Forem, artigo de 2026 sobre hipermídia na web (o título cita a biblioteca antiga)
+- DEV, artigo de 2026 sobre quando não usar React (o título cita a biblioteca antiga)
+- Medium/Hex Shift, artigo sobre o uso incorreto da biblioteca antiga (o título a cita)
+- BirJob, relatório de produção de 2026 sobre a biblioteca antiga (números de bundle)
+- Brent Haskins, comparação entre React e a biblioteca antiga em 2026
 - LycheeOrg, *Livewire performance problems* (o caso de 1,5 ano)
 - Laracasts, *Painfully Slow Interface with Filament/Livewire in Production*
 - fsck.sh, *Laravel vs Symfony 2025* (upgrade 10→11)

@@ -56,7 +56,7 @@ por semanas (REGRA 9).
 ### Não há preset
 
 `php artisan ui` recebe um — `bootstrap`, `vue`, `react` — porque o Laravel
-oferece três. O Arandu tem uma pilha: kyse, HTMX, Alpine e Tailwind v4
+oferece três. O Arandu tem uma pilha: kyse, a biblioteca antiga, Alpine e Tailwind v4
 (ADR 0022). Argumento de preset com um valor legal é uma dimensão que não
 existe, então o que varia é o verbo: `auth` hoje, e o que mais ganhar lugar.
 

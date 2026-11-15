@@ -11,7 +11,7 @@ Depois da ADR 0019 a árvore virou a do Laravel, e o `porang` foi dissolvido no
 Um gerador que entrega CRUD em JSON, num framework cuja tese é "Laravel +
 Inertia sem JavaScript", entrega metade: o desenvolvedor gera o módulo e ainda
 tem a tela inteira pela frente — que é justamente a parte em que ele mais erra
-sozinho, porque envolve CSRF, 422, HTMX e o contrato do layout.
+sozinho, porque envolve CSRF, 422, a biblioteca antiga e o contrato do layout.
 
 O doc 19 dizia "o gerador não escreve view", com a justificativa de que a forma
 canônica de uma tela ainda não existia. Ela existe: o `make:auth` publicou as

@@ -38,7 +38,7 @@ vai te fazer duas vezes:
 
 - mesmo SQL repetido → "possível N+1, carregue em lote no repository"
 - `grant ausente` → "você chamou repositório sem `security.Authorize`"
-- token CSRF inválido → "falta `hx-headers` no template base"
+- token CSRF inválido → "falta `ypy-headers` no template base"
 
 Essa lista cresce com cada bug que você mesmo tomar. É o ativo que não dá para
 copiar, porque vem de uso real.

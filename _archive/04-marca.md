@@ -17,7 +17,7 @@ A mesma regra vale para todo o ecossistema — ver a regra de admissibilidade em
 
 ## Por que o nome não descreve tecnologia
 
-Não há "Go" nem "HTMX" no nome, de propósito. A plataforma pode mudar de runtime
+Não há "Go" nem o nome de uma biblioteca no nome, de propósito. A plataforma pode mudar de runtime
 — WebAssembly, outra linguagem — sem que a marca fique datada. Mesma escolha de
 Laravel, Django e Rails.
 

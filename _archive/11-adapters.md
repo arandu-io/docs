@@ -134,7 +134,7 @@ alta concorrência (zero-copy, epoll). Mesma API, in-process, sem Node.
 Descartados: **Socket.IO e µWebSockets.js são Node.js.** Adotar qualquer um
 transforma uma aplicação Arandu em dois processos e dois runtimes, e mata a
 frase que sustenta o produto. Socket.IO é pior ainda: é um protocolo que exige
-cliente JavaScript no navegador, e o front aqui é HTMX sem bundler.
+cliente JavaScript no navegador, e o front aqui é a biblioteca antiga sem bundler.
 
 ### Scylla / Cassandra — não construir
 

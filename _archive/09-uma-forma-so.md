@@ -45,7 +45,7 @@ de escrever a primeira linha.
 
 | Dimensão | A única forma | Nunca |
 |---|---|---|
-| View | kyse + HTMX | segundo motor de template; opção React/Vue; Alpine só onde HTMX não alcança |
+| View | kyse + a biblioteca antiga | segundo motor de template; opção React/Vue; Alpine só onde a biblioteca antiga não alcança |
 | CSS | Tailwind v4, binário standalone | segundo framework de CSS; pacote npm |
 | Runtime | o binário Go | variantes de servidor, modo "turbo", modo alternativo |
 | Autorização | `security.Grant` | atalho, bypass, "modo simples" |

@@ -8,7 +8,7 @@ Request
   ↓  Observe        request_id, logger de escopo, Collector
   ↓  Headers        CSP, HSTS, nosniff
   ↓  RateLimit      por IP e por subject
-  ↓  CSRF           header (HTMX) ou campo de form
+  ↓  CSRF           header (a biblioteca antiga) ou campo de form
   ↓  Handler        extrai entrada, delega. Não fala com banco.
   ↓  Request        Validate() → Errors por campo
   ↓  Service        regra de negócio

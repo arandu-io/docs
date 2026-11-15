@@ -15,9 +15,9 @@ Não é projeto. Se o `uirapuru` existir, o cliente vive na camada de view.
 
 O Echo existe porque o front do Laravel é JavaScript e precisa de um cliente JS.
 
-No Arandu a interatividade é HTMX, e o cliente de SSE e WebSocket é uma extensão de HTMX mais um atributo no template. Não há biblioteca JS nossa a distribuir — e não ter é justamente o pitch da stack.
+No Arandu a interatividade é a biblioteca antiga, e o cliente de SSE e WebSocket é uma extensão da biblioteca antiga mais um atributo no template. Não há biblioteca JS nossa a distribuir — e não ter é justamente o pitch da stack.
 
-Empacotar isso separado criaria uma dependência npm no ecossistema, que é exatamente o que a escolha de Go e HTMX evita.
+Empacotar isso separado criaria uma dependência npm no ecossistema, que é exatamente o que a escolha de Go e da biblioteca antiga evita.
 
 ## O que conteria, se existir
 
@@ -29,4 +29,4 @@ Junto com o `uirapuru`, se ele existir.
 
 ## Alternativa enquanto não existe
 
-Extensão SSE do HTMX.
+Extensão SSE da biblioteca antiga.

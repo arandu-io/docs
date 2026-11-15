@@ -2,7 +2,7 @@
 
 **Veredito:** DEFERIDO
 **Nome Arandu:** uirapuru — nome escolhido, repositório **deferido**: só existe
-quando o gatilho disparar (o SSE do HTMX não bastar)
+quando o gatilho disparar (o SSE da biblioteca antiga não bastar)
 
 ## O que o Laravel faz
 
@@ -14,7 +14,7 @@ Não construir antes de SSE não bastar.
 
 ## Por quê
 
-HTMX faz Server-Sent Events por extensão, e SSE cobre a maioria absoluta do que um SaaS chama de tempo real: notificação, atualização de dashboard, progresso de job, badge de mensagem.
+A biblioteca antiga faz Server-Sent Events por extensão, e SSE cobre a maioria absoluta do que um SaaS chama de tempo real: notificação, atualização de dashboard, progresso de job, badge de mensagem.
 
 SSE é HTTP comum: passa por proxy, não precisa de servidor separado, reconecta sozinho, e funciona com o mesmo middleware de auth e CSRF que já existe.
 
@@ -32,4 +32,4 @@ Cliente com requisito bidirecional real que SSE não atende.
 
 ## Alternativa enquanto não existe
 
-SSE via extensão do HTMX, com a camada de view fornecendo o componente.
+SSE via extensão da biblioteca antiga, com a camada de view fornecendo o componente.

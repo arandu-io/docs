@@ -16,7 +16,7 @@ Ver "A âncora que caiu com o `porang`", abaixo.
 - **O Laravel não vende o Laravel.** Vende Forge, Vapor, Nova e Cloud — serviços e
   painel.
 - **O Goilerplate vende 222 blocos premium**, não o boilerplate. É o único
-  precedente de receita nesse nicho exato (Go + templ + HTMX), e o autor mantém o
+  precedente de receita nesse nicho exato (Go + templ + a biblioteca antiga), e o autor mantém o
   templUI aberto embaixo.
 
 ## Os quatro caminhos

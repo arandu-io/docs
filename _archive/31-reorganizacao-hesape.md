@@ -174,7 +174,7 @@ Toda linha de código Go que existe hoje aparece aqui. Um pacote sem linha é um
 | `framework/data/` | `hesape/database` | **renomeia.** `Repository`, `Query`, `DB`, `Dialect`, `Transaction`, `Migration`; ganha `Page[T]`, `ErrNotFound`, `Seeder`, `Register`/`Open` |
 | `framework/data/repository.go:159` `Tenant` | `hesape/auth` como `auth.Tenant` | **move.** Uma linha (`g.Subject().Tenant`) que hoje mora no pacote de SQL e obriga `cache` e `filesystem` a importarem o banco para saber um tenant |
 | `framework/events/` | `hesape/events` | move; ganha `On(name, Publisher)` e `Listeners(...)` |
-| `framework/httpx/context.go`, `state.go`, `reject.go` | `hesape/httpx` | move; ganha `Header`, `Path`, `Method`, `IP`, `BearerToken`, `Cookie`, `IsHTMX`, `WantsJSON`, `User`, `Bind`, `WithCookie`, `WithStatus`, `File` |
+| `framework/httpx/context.go`, `state.go`, `reject.go` | `hesape/httpx` | move; ganha `Header`, `Path`, `Method`, `IP`, `BearerToken`, `Cookie`, `IsYPY`, `WantsJSON`, `User`, `Bind`, `WithCookie`, `WithStatus`, `File` |
 | `framework/httpx/router.go:19,22` (`Middleware`, `Chain`) | `hesape/pipeline` | **extrai e generifica.** `httpx.Middleware` vira **alias** (`type Middleware = pipeline.Middleware[http.Handler]`) — o `=` é o que deixa `session`, `cookie` e `exception` produzirem middleware sem importar `httpx` |
 | `framework/httpx/router.go`, `name.go`, `resource.go` | `hesape/routing` | move; `Routes.URL`→`Routes.Route`; ganha `Group{Prefix,Name,Middleware}`, `Fallback`, `Match`, `Any`, `SignedRoute` |
 | `framework/httpx/validate.go` | **apagado** | `ctx.Validate(*validation.Set)` não tem chamador fora do próprio teste. É a segunda forma de validar (REGRA 9) |
@@ -325,7 +325,7 @@ Ordenado por dependência (camada), depois por quanto uma aplicação toca por d
 | `exception.Abort` + `HTTPError` + `classify` | `func Abort(status int, message string) error` / `func StatusOf(err error) (int, bool)` — **hoje todo erro que sai de um handler vira 500** (`router.go:195` dá panic) | horas |
 | `exception.Handler` | `NewHandler(Config)`, `Report`, `Render`, `RenderForConsole`, `Renderable`, `Reportable`, `DontReport`, `Level`, `ShouldRenderJSONWhen` | dias |
 | páginas de erro de produção | `func RenderStatus(w, r, status int, message string)` + `html/template` para 401, 403, 404, 419, 429, 500, 503 — **hoje não existe nenhuma; produção responde `text/plain`** | dias |
-| `httpx.Context` — os acessores | `Header`, `Path`, `FullURL`, `Method`, `IP`, `BearerToken`, `Cookie`, `IsHTMX`, `WantsJSON`, `NotFound`, `RedirectRoute` | horas |
+| `httpx.Context` — os acessores | `Header`, `Path`, `FullURL`, `Method`, `IP`, `BearerToken`, `Cookie`, `IsYPY`, `WantsJSON`, `NotFound`, `RedirectRoute` | horas |
 | `httpx.Context.User` | `func (c *Context) User() (auth.Subject, bool)` | dias |
 | `httpx.Context.Bind` | `func (c *Context) Bind(dst any) error` — hoje cada controller preenche a struct à mão | dias |
 | `httpx.Context.WithStatus` | `func (c *Context) WithStatus(message string) *Context` + `Page.Status()` — a mensagem de sucesso que sobrevive a um POST-redirect-GET; **não existe** | dias |
@@ -411,7 +411,7 @@ Ordenado por dependência (camada), depois por quanto uma aplicação toca por d
 
 | Item | Gatilho | Fonte |
 |---|---|---|
-| WebSocket (`joaju`) | quando o SSE do HTMX não bastar | `docs/06-escopo.md:150` |
+| WebSocket (`joaju`) | quando o SSE da biblioteca antiga não bastar | `docs/06-escopo.md:150` |
 | Reverb / protocolo Pusher | idem | `docs/packages/reverb.md:11` |
 | `jsonschema.Parse` | o primeiro consumidor que precise ler um schema que não escreveu | — |
 | tradução (o pacote existe; os idiomas não) | primeiro cliente fora do par pt-BR/en | `docs/13:57` |
@@ -568,14 +568,14 @@ tem os três — `Publish` (`commands.go:506`), `Subscribe` e `PSubscribe`
 ### 7.3 O que a reorganização não entrega, e nenhum nome esconde
 
 - **Autenticação de máquina.** Não há bearer token, API key nem `TokenGuard` em lugar nenhum, e **não há decisão registrada em `docs/` nem em `docs/adr/`**. `mcp/transport.go:50` já cai em `security.Guest(tenant)` para um chamador não autenticado. Um framework de SaaS sem resposta para "como uma máquina se autentica" tem um buraco que esta reorganização não preenche.
-- **`JsonResource`.** Nenhuma regra o exclui e nenhum código o fornece. Provavelmente deve ser OUT (REGRA 10: o modelo é fragmento HTMX), mas um OUT sem citação é um MISSING.
+- **`JsonResource`.** Nenhuma regra o exclui e nenhum código o fornece. Provavelmente deve ser OUT (REGRA 10: o modelo é fragmento da biblioteca antiga), mas um OUT sem citação é um MISSING.
 - **Stack trace para erro devolvido.** `frames.go:32 Capture` roda no ponto do recover. Um erro devolvido normalmente não carrega stack nenhum. No caminho *novo e melhor* — devolve o erro, ganha 403 — a página de debug mostra onde o handler devolveu, não onde o erro nasceu. Corrigir custa capturar stack em todo `errors.New` de `security`, `data`, `storage`, `jobs`, `events` e todo módulo, a uma alocação cada. É o maior gap honesto contra o Ignition e é propriedade da linguagem, não do layout.
 - **Plurais corretos** para ru, ar, pl, cs, lt, sl, mt, lv, cy, ro, ga. ADR 0004 barra `x/text` e a REGRA 7 barra transcrever o switch do Zend. `WithPlural` é a costura, e o doc comment tem de dizer isso no primeiro parágrafo.
 - **Formatação de número, moeda e data com locale.** Um dev Laravel puxa `Number::currency()` e `diffForHumans()` no mesmo reflexo de `__()`. Os dois precisam de `x/text`. Primeira reclamação depois do lançamento.
 - **Componentes com filhos.** `{{ $slot }}` não tem equivalente e não tem desenho; todo `Props` em `kyse/components` é escalar plano. O primeiro componente de um dev Laravel é `<x-card>…markup arbitrário…</x-card>` e não é exprimível. **Maior lacuna de capacidade da camada de view**, maior que qualquer diretiva.
 - **`route()` numa view.** Não existe e não vai existir. Toda URL é um campo que o controller preenche. Invisível até alguém escrever `{{ route('login') }}` e receber erro de compilação nomeando um campo que não existe — pelo menos é alto.
 - **`$loop`.** Separador, zebra, first/last e count são escritos à mão em `@go`.
-- **`@method` e `@push`/`@stack`.** Duas das vinte diretivas mais usadas do Blade, ausentes **sem decisão em lugar nenhum**. A recomendação deste documento é recusar `_method` (o HTMX carrega o verbo real) e registrar a consequência: um formulário que precise funcionar sem JavaScript não tem caminho para PUT nem DELETE. Mas a recusa não tem citação hoje e por isso continua MISSING.
+- **`@method` e `@push`/`@stack`.** Duas das vinte diretivas mais usadas do Blade, ausentes **sem decisão em lugar nenhum**. A recomendação deste documento é recusar `_method` (a biblioteca antiga carrega o verbo real) e registrar a consequência: um formulário que precise funcionar sem JavaScript não tem caminho para PUT nem DELETE. Mas a recusa não tem citação hoje e por isso continua MISSING.
 - **Escape só de corpo HTML.** `template.HTMLEscapeString` cobre `<>&'"` e está correto dentro de atributo com aspas, mas não há escape de contexto URL nem de contexto JS, porque kyse gera `io.WriteString` puro. `href="{{ .UserSuppliedURL }}"` emite `javascript:` alegremente. O Laravel tem o mesmo buraco; igualar o Laravel aqui é herdar um foot-gun conhecido, e essa é uma decisão a tomar com conhecimento de causa, não por omissão.
 - **Substituição de colaborador em teste.** `$this->mock()`, `Mail::fake()`, `Storage::fake()`, `Http::fake()` repousam em `instance()`. Qualquer colaborador que ainda não seja parâmetro de construtor é intestável isoladamente até alguém torná-lo um.
 - **Pacotes de terceiro não se auto-registram.** `composer require` + package discovery dá bindings funcionando sem edição; aqui todo módulo é uma linha que alguém digita em `bootstrap/app.go`. Custo de ecossistema real: só o autor da aplicação sai ganhando; o autor do pacote sai perdendo.

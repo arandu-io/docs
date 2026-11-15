@@ -150,7 +150,7 @@ crepúsculo, flâmula), nunca santos nem cargos religiosos. A regra é a mesma.
 > **`sabiá` fica sem par, e isso é decisão em aberto.** Ele nomeava o cliente
 > JavaScript do Echo, e a REGRA 13 proíbe Node no projeto — `docs/31:398` já
 > lista `laravel-echo` e `pusher-js` entre os recusados. O cliente do `joaju`, se
-> existir, é Go ou HTMX, e o nome dele é outra conversa.
+> existir, é Go ou a biblioteca antiga, e o nome dele é outra conversa.
 
 ## Observabilidade
 
@@ -324,7 +324,7 @@ a versão presa em `arandu.toml` (`tailwindcss = "v4.3.3"`). O código está em
 há `node_modules`, não há lockfile de JavaScript.
 
 O que é vendorizado, com licença e `THIRD_PARTY.md`, são os assets que entram no
-binário por `go:embed`: `htmx.min.js` (0BSD) e `alpine.min.js` (MIT). O
+binário por `go:embed`: o script da biblioteca antiga (0BSD) e `alpine.min.js` (MIT). O
 `app.css` **não é vendorizado** — é saída do binário do Tailwind sobre fonte
 nossa, e o `THIRD_PARTY.md` diz isso com todas as letras; o crédito existe
 porque a saída carrega o preflight do Tailwind, que é outra coisa. O CSS-fonte fica em dois lugares — `framework/view/assets/app.src.css`

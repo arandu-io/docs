@@ -13,7 +13,7 @@ Dizer isso primeiro é mais forte do que deixar o cliente descobrir depois.
 
 | Caso | Por quê |
 |---|---|
-| **Aplicação offline-first** | HTMX depende de hipermídia vinda do servidor. Sem rede, não funciona |
+| **Aplicação offline-first** | A biblioteca antiga depende de hipermídia vinda do servidor. Sem rede, não funciona |
 | **Interatividade de alta frequência** | Editor gráfico, canvas, jogo, ferramenta de desenho. Latência de rede é o teto |
 | **Colaboração em tempo real como núcleo** | Cursor compartilhado, edição simultânea. Times escolheram hipermídia para isso e passaram meses costurando WebSocket e estado no cliente |
 | **App mobile nativo como cliente principal** | Dá para usar em modo API, mas aí você está pagando por metade do framework que não vai usar |
