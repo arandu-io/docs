@@ -14,9 +14,11 @@
 
 ## About this record
 
-Not a usage guide — that is the next phase, and it will be an Arandu
-application. This is the record: thirty-two numbered documents and the fifty-two
-architecture decision records behind them.
+Not a usage guide: that lives at [arandu.io/docs](https://arandu.io/docs). This
+is the record kept in this repository: thirty-two numbered documents and the
+first fifty-two architecture decision records (0001 to 0052), archived under
+`_archive/`. The decisions taken after those are kept by the maintainers
+outside this repository.
 
 An ADR captures the *why*, which is the part that cannot be reconstructed from
 the code afterwards. Length follows the argument rather than a template:
